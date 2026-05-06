@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Alejandra 🎀</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffc0cb, #ffd6e0);
+        text-align: center;
+    }
+
+    h1 {
+        color: #ff4d88;
+    }
+
+    button {
+        background: #ff4d88;
+        border: none;
+        padding: 12px 20px;
+        color: white;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    .hidden { display: none; }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        max-width: 400px;
+        margin: 20px auto;
+    }
+
+    #gameArea {
+        width: 90%;
+        max-width: 400px;
+        height: 400px;
+        background: white;
+        margin: 20px auto;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .enemy {
+        position: absolute;
+        font-size: 30px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Feliz Cumpleaños Alejandra 🎀</h1>
+<p>Presiona los botones y disfruta 💖</p>
+
+<button onclick="mostrarSorpresa()">🎁 Ver sorpresa</button>
+<button onclick="iniciarJuego()">🎮 Jugar mini Free Fire</button>
+
+<div id="sorpresa" class="hidden">
+    <div class="card">
+        <h2>🎀🐱🔥 ¡Felicidades!</h2>
+        <p>
+            Alejandra, que tengas un día increíble 💕  
+            llena de victorias como en Free Fire 🔥  
+            y con todo el estilo de Hello Kitty 🐱🎀
+        </p>
+    </div>
+</div>
+
+<div id="juego" class="hidden">
+    <h2>🔥 Mini Juego: ¡Elimina enemigos!</h2>
+    <p>Puntos: <span id="score">0</span></p>
+    <div id="gameArea"></div>
+    <button onclick="detenerJuego()">Terminar juego</button>
+</div>
+
+<script>
+let score = 0;
+let juegoActivo = false;
+let intervalo;
+
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").style.display = "block";
+}
+
+function iniciarJuego() {
+    document.getElementById("juego").style.display = "block";
+    score = 0;
+    document.getElementById("score").textContent = score;
+    juegoActivo = true;
+
+    intervalo = setInterval(crearEnemigo, 800);
+}
+
+function detenerJuego() {
+    juegoActivo = false;
+    clearInterval(intervalo);
+    alert("🎮 Juego terminado. Puntuación: " + score);
+}
+
+function crearEnemigo() {
+    if (!juegoActivo) return;
+
+    let enemigo = document.createElement("div");
+    enemigo.classList.add("enemy");
+    enemigo.innerHTML = "🔥";
+
+    let area = document.getElementById("gameArea");
+
+    let x = Math.random() * (area.clientWidth - 30);
+    let y = Math.random() * (area.clientHeight - 30);
+
+    enemigo.style.left = x + "px";
+    enemigo.style.top = y + "px";
+
+    enemigo.onclick = function() {
+        score++;
+        document.getElementById("score").textContent = score;
+        enemigo.remove();
+    };
+
+    area.appendChild(enemigo);
+
+    setTimeout(() => {
+        enemigo.remove();
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
